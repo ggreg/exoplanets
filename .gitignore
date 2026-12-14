@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+node_modules/
+.next/
+out/
+website/test-results/
+website/playwright-report/
+# Raw archive downloads are re-creatable; see data/raw/README.md
+data/raw/*
+!data/raw/README.md
+.DS_Store
+*.tsbuildinfo
