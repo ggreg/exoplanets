@@ -1,3 +1,4 @@
+import { ANALYTICS_ENABLED } from "@/lib/analytics";
 import Link from "next/link";
 
 export default function SiteFooter() {
@@ -24,7 +25,11 @@ export default function SiteFooter() {
         </div>
         <div className="leading-relaxed">
           <p className="eyebrow mb-2">Privacy</p>
-          <p>No account, no tracking, no ads. Your notes and results stay in this browser unless you export them.</p>
+          <p>
+            {ANALYTICS_ENABLED
+              ? "No account, no cookies, no ads. Page visits are counted anonymously; your notes and results stay in this browser unless you export them."
+              : "No account, no tracking, no ads. Your notes and results stay in this browser unless you export them."}
+          </p>
           <p className="mt-2">
             <Link className="link" href="/method/">
               Data sources &amp; method

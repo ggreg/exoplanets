@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Optional, cookieless page-view counting with GoatCounter, off unless `NEXT_PUBLIC_GOATCOUNTER_CODE` is set at build time; the privacy text states it when on.
+
 ## 1.0.0 (2026-12-13)
 
 First release: a complete, tested learning experience for rediscovering WASP-18 b in real TESS data.

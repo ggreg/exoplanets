@@ -33,6 +33,8 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /exoplanets
+          # GoatCounter site code; analytics stay off while this repository variable is unset.
+          NEXT_PUBLIC_GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

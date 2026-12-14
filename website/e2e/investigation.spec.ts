@@ -179,3 +179,13 @@ test("keyboard: skip link and chart are reachable", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(page.locator(":focus")).toContainText(/skip/i);
 });
+
+test("no analytics request is made unless a GoatCounter code is configured", async ({ page }) => {
+  test.skip(!!process.env.NEXT_PUBLIC_GOATCOUNTER_CODE, "analytics are enabled for this build");
+  const thirdParty: string[] = [];
+  page.on("request", (r) => /goatcounter\.com|gc\.zgo\.at/.test(r.url()) && thirdParty.push(r.url()));
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/method/", { waitUntil: "networkidle" });
+  await expect(page.getByText("There are no accounts, cookies, analytics or adverts.")).toBeVisible();
+  expect(thirdParty).toEqual([]);
+});
