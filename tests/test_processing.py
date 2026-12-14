@@ -111,3 +111,14 @@ def test_bin_lightcurve_drops_empty_bins():
     tb, fb, eb, n = processing.bin_lightcurve(t, f, 0.5)
     assert not np.any((tb > 12.5) & (tb < 13.5))
     assert np.all(n > 0)
+
+
+def test_outlier_clipping_spares_ingress_points_next_to_a_gap():
+    """Regression: with a gap right before a transit, ingress points used to be clipped."""
+    t, f, e, q = make_synthetic(depth=0.01, noise=3e-4, gap=None)
+    centre = 1.1 + 2.345 * 3
+    hole = (t > centre - 0.2) & (t < centre - 0.058)  # data resume in the middle of ingress
+    t, f = t[~hole], f[~hole]
+    keep = processing.clip_outliers(t, f)
+    near = np.abs(t - centre) < 0.07
+    assert keep[near].all()

@@ -1,6 +1,6 @@
 {
   "schema": "exoplanet-detective/provenance/v1",
-  "created_utc": "2026-12-14T02:48:04+00:00",
+  "created_utc": "2026-12-14T03:36:00+00:00",
   "created_by": "scripts/prepare_data.py (exoplanet_detective 1.0.0, lightkurve 2.6.0)",
   "attribution": "This project includes data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for the TESS mission is provided by the NASA Explorer Program. Light curve produced by the TESS Science Processing Operations Center (SPOC) at NASA Ames Research Center (Jenkins et al. 2016).",
   "product": {
@@ -126,15 +126,15 @@
       "step": "outlier rejection",
       "detail": "removed points more than 5.0 robust sigma from the median of their neighbours within +-18 min",
       "n_in": 18299,
-      "n_removed": 7,
-      "n_out": 18292
+      "n_removed": 3,
+      "n_out": 18296
     },
     {
       "step": "detrend",
       "detail": "divided by running median, window 1.0 d (in-transit points masked and interpolated)",
       "window_days": 1.0,
-      "scatter_before_ppm": 657.1,
-      "scatter_after_ppm": 648.1
+      "scatter_before_ppm": 657.3,
+      "scatter_after_ppm": 648.2
     }
   ]
 }
