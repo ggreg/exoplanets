@@ -1,0 +1,25 @@
+{
+  "note": "NASA photographs, used under NASA's media usage guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media/). Downloaded from images.nasa.gov; not modified.",
+  "images": [
+    {
+      "file": "tess-cleanroom.jpg",
+      "nasa_id": "KSC-20180212-PH-JBS03_0088",
+      "title": "TESS Spacecraft Move to Clean Room",
+      "credit": "NASA/Ben Smegelsky",
+      "date": "2018-02-12",
+      "center": "Kennedy Space Center",
+      "description": "NASA's Transiting Exoplanet Survey Satellite (TESS), secured on a test stand, is moved into a clean room tent inside the Payload Hazardous Servicing Facility at Kennedy Space Center in Florida.",
+      "source": "https://images.nasa.gov/details/KSC-20180212-PH-JBS03_0088"
+    },
+    {
+      "file": "tess-liftoff.jpg",
+      "nasa_id": "KSC-20180418-PH_KLS01_0041",
+      "title": "SpaceX TESS Liftoff",
+      "credit": "NASA/Kim Shiflett",
+      "date": "2018-04-18",
+      "center": "Kennedy Space Center",
+      "description": "A SpaceX Falcon 9 rocket soars upward after lifting off from Space Launch Complex 40 at Cape Canaveral Air Force Station in Florida, carrying NASA's Transiting Exoplanet Survey Satellite (TESS).",
+      "source": "https://images.nasa.gov/details/KSC-20180418-PH_KLS01_0041"
+    }
+  ]
+}
