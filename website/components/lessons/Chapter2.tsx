@@ -47,7 +47,7 @@ export default function Chapter2() {
         </p>
         <div className="grid gap-x-5 sm:grid-cols-[3fr_2fr] sm:items-start">
           <Photo file="tess-cleanroom.jpg" w={1920} h={1280} id="KSC-20180212-PH-JBS03_0088" credit="NASA/Ben Smegelsky, 12 February 2018" alt="Two technicians in clean-room suits steady a test stand carrying the TESS spacecraft, which is wrapped in a dark protective cover, inside a clean room tent.">
-            TESS, under a protective cover and secured on a test stand, is moved into a clean room tent at NASA’s Kennedy Space Center two months before launch. The spacecraft is small — about the size of a large refrigerator.
+            TESS, under a protective cover and secured on a test stand, is moved into a clean room tent at NASA’s Kennedy Space Center two months before launch.
           </Photo>
           <Photo file="tess-liftoff.jpg" w={1280} h={1920} id="KSC-20180418-PH_KLS01_0041" credit="NASA/Kim Shiflett, 18 April 2018" alt="A white Falcon 9 rocket climbing through a deep blue sky on a bright column of flame.">
             The Falcon 9 carrying TESS, shortly after liftoff.
