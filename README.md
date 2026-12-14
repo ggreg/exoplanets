@@ -4,7 +4,7 @@
 rediscovers the exoplanet **WASP-18 b** from real NASA TESS observations: first in an interactive
 website, then in a Python notebook that reproduces every number.
 
-**Live site: <https://ggreg.github.io/exoplanets/>**
+**Live site: <http://greg.0x80.net/exoplanets/>**
 
 ![Landing page](docs/screenshots/01-landing.jpg)
 
