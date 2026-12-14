@@ -189,7 +189,7 @@ def savefig(name):
 
 print(f"python {sys.version.split()[0]} | numpy {np.__version__} | scipy {scipy.__version__} | "
       f"astropy {astropy.__version__} | lightkurve {lk.__version__} | pandas {pd.__version__}")
-print("project root:", REPO_ROOT)
+print("project folder:", REPO_ROOT.name)
 ''')
 md(r"""
 **Interpretation.** The printed versions are part of your method: someone repeating your analysis
