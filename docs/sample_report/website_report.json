@@ -1,0 +1,519 @@
+{
+  "schema": "exoplanet-detective/report/v1",
+  "generated_utc": "2026-12-14T03:46:55Z",
+  "generator": "Exoplanet Detective website",
+  "author": null,
+  "target": {
+    "name": "WASP-18",
+    "tic_id": 100100827,
+    "ra_deg": 24.3543062905944,
+    "dec_deg": -45.6778823650122
+  },
+  "observations": {
+    "telescope": "TESS (Transiting Exoplanet Survey Satellite), NASA",
+    "sector": 2,
+    "camera": 2,
+    "ccd": 2,
+    "start_utc": "2018-08-23T14:38:25.052",
+    "end_utc": "2018-09-20T00:24:59.262",
+    "exposure_seconds": 120,
+    "pipeline": "SPOC — NASA/Ames (spoc-5.0.11-20200915)",
+    "flux_column": "PDCSAP_FLUX",
+    "product_file": "tess2018234235059-s0002-0000000100100827-0121-s_lc.fits",
+    "archive": "MAST (Mikulski Archive for Space Telescopes)",
+    "archive_download_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018234235059-s0002-0000000100100827-0121-s_lc.fits",
+    "archive_selection_rule": "author == 'SPOC' and exptime == 120 s and sector == 2 (must be unique)",
+    "loaded_from": "bundled copy of the archive product (website)",
+    "bundled_file_sha256": "92b62b63e87a0ae5e2ec06de49188838260b680d8a7f2f7fdc6ff2ededce9429",
+    "attribution": "This project includes data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for the TESS mission is provided by the NASA Explorer Program. Light curve produced by the TESS Science Processing Operations Center (SPOC) at NASA Ames Research Center (Jenkins et al. 2016)."
+  },
+  "processing": {
+    "quality_filter": "kept cadences with a flux value and no quality flag",
+    "normalisation": "divided by the median brightness",
+    "outlier_rejection": "removed points more than 5 robust sigma from the median of their neighbours (±18 min)",
+    "detrending": "divided by a running median, window 1 d",
+    "second_pass": "trend rebuilt with the student's own detected transits masked",
+    "detrendWindowDays": 1,
+    "clipSigma": 5,
+    "secondPass": true
+  },
+  "period_search": {
+    "settings": {
+      "algorithm": "Box Least Squares, phase-binned, likelihood objective (TypeScript port of the Astropy method)",
+      "min_period_days": 0.5,
+      "max_period_days": 9.1,
+      "durations_hours": [
+        1,
+        1.5,
+        2
+      ],
+      "frequency_oversample": 2,
+      "n_periods": 68125,
+      "n_points": 3727,
+      "pre_binning_minutes": 10,
+      "ran_at": "2026-12-14T03:46:49.271Z"
+    },
+    "peaks": [
+      {
+        "rank": 1,
+        "period": 0.9415465109256992,
+        "power": 0.013944792896836086,
+        "sde": 16.776715862525634,
+        "depth": 0.00970950855856958,
+        "duration": 0.08332270008192028,
+        "transitTime": 1354.4555608203361,
+        "depthSnr": 0.16700175386406027,
+        "relation": "same signal"
+      },
+      {
+        "rank": 2,
+        "period": 1.8832076924491385,
+        "power": 0.006953138752360529,
+        "sde": 8.256693189787109,
+        "depth": 0.00931036071456866,
+        "duration": 0.08332777400217427,
+        "transitTime": 1354.455581623409,
+        "depthSnr": 0.11792488077043393,
+        "relation": "2 ×"
+      },
+      {
+        "rank": 3,
+        "period": 2.8240243934734033,
+        "power": 0.004925209586245105,
+        "sde": 5.785460757950742,
+        "depth": 0.00920965492665746,
+        "duration": 0.08330455437974642,
+        "transitTime": 1355.400993115167,
+        "depthSnr": 0.09924927794442744,
+        "relation": "3 ×"
+      },
+      {
+        "rank": 4,
+        "period": 3.7654967466535383,
+        "power": 0.003919836038772327,
+        "sde": 4.560313569311857,
+        "depth": 0.009155454401254369,
+        "duration": 0.08330745014720217,
+        "transitTime": 1354.4596636681108,
+        "depthSnr": 0.08854192271203881,
+        "relation": "4 ×"
+      },
+      {
+        "rank": 5,
+        "period": 4.7066657461030506,
+        "power": 0.0029038358082851337,
+        "sde": 3.322216715493902,
+        "depth": 0.009069237676247207,
+        "duration": 0.08330381851509824,
+        "transitTime": 1356.342314895279,
+        "depthSnr": 0.07620808104505891,
+        "relation": "5 ×"
+      },
+      {
+        "rank": 6,
+        "period": 1.4119938927058437,
+        "power": 0.002511159722288226,
+        "sde": 2.8437020340462498,
+        "depth": 0.004968091345206252,
+        "duration": 0.08330347449591999,
+        "transitTime": 1355.4009764309621,
+        "depthSnr": 0.0708683246914759,
+        "relation": "3/2 ×"
+      },
+      {
+        "rank": 7,
+        "period": 5.6486378269988045,
+        "power": 0.002432442985659517,
+        "sde": 2.747777898363635,
+        "depth": 0.009077890687398745,
+        "duration": 0.08331324228611806,
+        "transitTime": 1358.22544625682,
+        "depthSnr": 0.06974873454994746,
+        "relation": "6 ×"
+      },
+      {
+        "rank": 8,
+        "period": 6.589445937724664,
+        "power": 0.001983637143426915,
+        "sde": 2.200863552707583,
+        "depth": 0.009150404599765252,
+        "duration": 0.08330525837831433,
+        "transitTime": 1354.4596545722702,
+        "depthSnr": 0.0629863023748325,
+        "relation": "7 ×"
+      }
+    ]
+  },
+  "candidate": {
+    "period": 0.9415465109256992,
+    "transitTime": 1354.4555608203361,
+    "duration": 0.08332270008192028,
+    "source": "bls"
+  },
+  "manual_estimate": null,
+  "measurements": {
+    "period_days": 0.9414591091033274,
+    "period_err_days": 0.00000372977204873548,
+    "t0_btjd": 1367.6382439792037,
+    "depth": 0.01049340219378962,
+    "depth_formal_err": 0.000018436863633810335,
+    "depth_per_transit_err": 0.000020265887708987786,
+    "box_depth": 0.010856890630179361,
+    "duration_hours": 2.1789417831853273,
+    "duration_formal_err_hours": 0.0031342871980633022,
+    "ingress_hours": 0.2918514912450569,
+    "radius_ratio": 0.10243730860282117,
+    "radius_ratio_err": 0.0000989184896860403,
+    "n_transits": 27,
+    "n_points_in_transit": 1734,
+    "point_scatter_ppm": 582.5474623385667,
+    "transit_snr": 750.0833939535928,
+    "timing_scatter_minutes": 0.24192560834059837,
+    "model": "symmetric trapezoid, no limb darkening"
+  },
+  "individual_transits": [
+    {
+      "epoch": -14,
+      "t_mid": 1354.4576522047264,
+      "t_mid_err": 0.0001608869072036469,
+      "depth": 0.010326754928609383,
+      "depth_err": 0.0000874761472870037,
+      "n_points": 262
+    },
+    {
+      "epoch": -13,
+      "t_mid": 1355.3991690152138,
+      "t_mid_err": 0.0001572140517567274,
+      "depth": 0.010323892420635283,
+      "depth_err": 0.00008684199774060502,
+      "n_points": 258
+    },
+    {
+      "epoch": -12,
+      "t_mid": 1356.3409886961658,
+      "t_mid_err": 0.00017721158198936329,
+      "depth": 0.010485684393787229,
+      "depth_err": 0.00009989684431684682,
+      "n_points": 250
+    },
+    {
+      "epoch": -11,
+      "t_mid": 1357.28216789712,
+      "t_mid_err": 0.00016986227214887498,
+      "depth": 0.010187225995215137,
+      "depth_err": 0.00009184193993300864,
+      "n_points": 260
+    },
+    {
+      "epoch": -10,
+      "t_mid": 1358.2234179814352,
+      "t_mid_err": 0.00016819459324005805,
+      "depth": 0.010434165584943986,
+      "depth_err": 0.00009510593893220673,
+      "n_points": 262
+    },
+    {
+      "epoch": -9,
+      "t_mid": 1359.1651183076485,
+      "t_mid_err": 0.00017830921224194432,
+      "depth": 0.010614904290359873,
+      "depth_err": 0.00010369926188328982,
+      "n_points": 251
+    },
+    {
+      "epoch": -8,
+      "t_mid": 1360.1066616320043,
+      "t_mid_err": 0.00016681115917545523,
+      "depth": 0.010277389081541279,
+      "depth_err": 0.00009290381573295642,
+      "n_points": 262
+    },
+    {
+      "epoch": -7,
+      "t_mid": 1361.0482084723494,
+      "t_mid_err": 0.0001689133763904264,
+      "depth": 0.010410684741477915,
+      "depth_err": 0.00009477890213727053,
+      "n_points": 246
+    },
+    {
+      "epoch": -6,
+      "t_mid": 1361.9894190150096,
+      "t_mid_err": 0.00016788972588183983,
+      "depth": 0.010270715629080919,
+      "depth_err": 0.00009346606961913602,
+      "n_points": 261
+    },
+    {
+      "epoch": -5,
+      "t_mid": 1362.9309917488247,
+      "t_mid_err": 0.00017804665953409716,
+      "depth": 0.01045409626750734,
+      "depth_err": 0.00010037814441942913,
+      "n_points": 257
+    },
+    {
+      "epoch": -4,
+      "t_mid": 1363.8726422558314,
+      "t_mid_err": 0.00017289286545469555,
+      "depth": 0.010411788430953571,
+      "depth_err": 0.0000940033618378668,
+      "n_points": 253
+    },
+    {
+      "epoch": -3,
+      "t_mid": 1364.8137730598498,
+      "t_mid_err": 0.00017212722993904258,
+      "depth": 0.010289535669802218,
+      "depth_err": 0.00009597949473264246,
+      "n_points": 262
+    },
+    {
+      "epoch": -2,
+      "t_mid": 1365.7553133534707,
+      "t_mid_err": 0.00016776128309599524,
+      "depth": 0.010420043189508588,
+      "depth_err": 0.00009483422053055022,
+      "n_points": 260
+    },
+    {
+      "epoch": -1,
+      "t_mid": 1366.6969010606279,
+      "t_mid_err": 0.00017731104821152674,
+      "depth": 0.010235735747832526,
+      "depth_err": 0.00009690043482446263,
+      "n_points": 250
+    },
+    {
+      "epoch": 2,
+      "t_mid": 1369.5209328125948,
+      "t_mid_err": 0.00015776048777156902,
+      "depth": 0.010388633076924527,
+      "depth_err": 0.00008881544852538854,
+      "n_points": 262
+    },
+    {
+      "epoch": 3,
+      "t_mid": 1370.462619822612,
+      "t_mid_err": 0.00016171272653962035,
+      "depth": 0.010343939923223185,
+      "depth_err": 0.00009080395099872406,
+      "n_points": 259
+    },
+    {
+      "epoch": 4,
+      "t_mid": 1371.4042915410323,
+      "t_mid_err": 0.00015362989249028685,
+      "depth": 0.010462990362034396,
+      "depth_err": 0.00008710916685028124,
+      "n_points": 262
+    },
+    {
+      "epoch": 5,
+      "t_mid": 1372.345351804526,
+      "t_mid_err": 0.00016861107429443472,
+      "depth": 0.01032696700891062,
+      "depth_err": 0.00009192949132147121,
+      "n_points": 257
+    },
+    {
+      "epoch": 6,
+      "t_mid": 1373.2873688581408,
+      "t_mid_err": 0.00015597073589627983,
+      "depth": 0.010428102951868575,
+      "depth_err": 0.00009170017891624566,
+      "n_points": 243
+    },
+    {
+      "epoch": 7,
+      "t_mid": 1374.2281353156607,
+      "t_mid_err": 0.0001597544359363354,
+      "depth": 0.010500104563756787,
+      "depth_err": 0.00008837305449338245,
+      "n_points": 261
+    },
+    {
+      "epoch": 8,
+      "t_mid": 1375.1698497879174,
+      "t_mid_err": 0.00015516373516989267,
+      "depth": 0.010365816313701244,
+      "depth_err": 0.00008478250391408596,
+      "n_points": 260
+    },
+    {
+      "epoch": 9,
+      "t_mid": 1376.1112302232018,
+      "t_mid_err": 0.0001645476603904637,
+      "depth": 0.010533157807328617,
+      "depth_err": 0.00009960354539642143,
+      "n_points": 246
+    },
+    {
+      "epoch": 10,
+      "t_mid": 1377.0529474412144,
+      "t_mid_err": 0.0001536697553589547,
+      "depth": 0.010459634051233934,
+      "depth_err": 0.00008790760180832732,
+      "n_points": 258
+    },
+    {
+      "epoch": 11,
+      "t_mid": 1377.9942566695995,
+      "t_mid_err": 0.00019215416430708523,
+      "depth": 0.010430230627360274,
+      "depth_err": 0.00010366904158354081,
+      "n_points": 246
+    },
+    {
+      "epoch": 12,
+      "t_mid": 1378.9358311257306,
+      "t_mid_err": 0.00015840987560712303,
+      "depth": 0.010473513793115603,
+      "depth_err": 0.000087403023677592,
+      "n_points": 261
+    },
+    {
+      "epoch": 13,
+      "t_mid": 1379.8771739853273,
+      "t_mid_err": 0.0001636995957374833,
+      "depth": 0.010350482589701405,
+      "depth_err": 0.00008939829705543857,
+      "n_points": 257
+    },
+    {
+      "epoch": 14,
+      "t_mid": 1380.8187142415604,
+      "t_mid_err": 0.00017877719995921886,
+      "depth": 0.010619299989206486,
+      "depth_err": 0.00010040774541584379,
+      "n_points": 254
+    }
+  ],
+  "stellar_radius_input": {
+    "value_solar": 1.319,
+    "err_solar": 0.0615,
+    "citation": "Cortés-Zuleta et al. 2020",
+    "chosen_by": "default (NASA Exoplanet Archive default parameter set)"
+  },
+  "planet_radius": {
+    "solar_radii": 0.13511481004712111,
+    "jupiter_radii": 1.3148236634837764,
+    "earth_radii": 14.737833108571854,
+    "km": 93999.37334978215
+  },
+  "comparison_with_published": {
+    "source": "NASA Exoplanet Archive, Planetary Systems (ps) and Composite Parameters (pscomppars) tables, via TAP (retrieved 2026-12-13, file version 2026-12-13.1)",
+    "unlocked": true,
+    "solutions": [
+      {
+        "id": "cort_s_zuleta_et_al_2020",
+        "citation": "Cortés-Zuleta et al. 2020",
+        "url": "https://ui.adsabs.harvard.edu/abs/2020A&A...636A..98C/abstract",
+        "role": "Flagged as the default parameter set by the NASA Exoplanet Archive at retrieval time.",
+        "rows": [
+          {
+            "quantity": "Orbital period",
+            "unit": "days",
+            "measured": 0.9414591091033274,
+            "reference": 0.94145223,
+            "difference": 0.0000068791033274173685,
+            "percent": 0.0007306906402906251
+          },
+          {
+            "quantity": "Transit depth",
+            "unit": "%",
+            "measured": 1.049340219378962,
+            "reference": 1.041,
+            "difference": 0.008340219378962122,
+            "percent": 0.8011738116198004
+          },
+          {
+            "quantity": "Transit duration",
+            "unit": "hours",
+            "measured": 2.1789417831853273,
+            "reference": 2.21,
+            "difference": -0.03105821681467269,
+            "percent": -1.4053491771345108
+          },
+          {
+            "quantity": "Radius ratio Rp/R*",
+            "unit": "",
+            "measured": 0.10243730860282117,
+            "reference": 0.1018,
+            "difference": 0.0006373086028211711,
+            "percent": 0.6260398848930954
+          },
+          {
+            "quantity": "Planet radius",
+            "unit": "R_Jup",
+            "measured": 1.3148236634837764,
+            "reference": 1.24,
+            "difference": 0.07482366348377645,
+            "percent": 6.034166409981972
+          }
+        ]
+      },
+      {
+        "id": "shporer_et_al_2019",
+        "citation": "Shporer et al. 2019",
+        "url": "https://ui.adsabs.harvard.edu/abs/2019AJ....157..178S/abstract",
+        "role": "Shporer et al. 2019 analysed TESS Sectors 2 and 3, i.e. it includes the light curve used here.",
+        "rows": [
+          {
+            "quantity": "Orbital period",
+            "unit": "days",
+            "measured": 0.9414591091033274,
+            "reference": 0.9414526,
+            "difference": 0.000006509103327445587,
+            "percent": 0.0006913893835383308
+          },
+          {
+            "quantity": "Transit depth",
+            "unit": "%",
+            "measured": 1.049340219378962,
+            "reference": 0.9439,
+            "difference": 0.10544021937896209,
+            "percent": 11.170698101383842
+          },
+          {
+            "quantity": "Radius ratio Rp/R*",
+            "unit": "",
+            "measured": 0.10243730860282117,
+            "reference": 0.09716,
+            "difference": 0.005277308602821176,
+            "percent": 5.431565050248225
+          },
+          {
+            "quantity": "Planet radius",
+            "unit": "R_Jup",
+            "measured": 1.3148236634837764,
+            "reference": 1.191,
+            "difference": 0.12382366348377638,
+            "percent": 10.396613222819175
+          }
+        ]
+      }
+    ]
+  },
+  "figures": [
+    "cleaned light curve with predicted transits",
+    "phase-folded transit with trapezoid fit"
+  ],
+  "limitations": [
+    "Trapezoid transit model without limb darkening: the measured depth is not exactly (Rp/R*)², so the radius ratio is biased.",
+    "The planet radius depends on an externally published stellar radius, and published values differ by several percent.",
+    "A single 27-day TESS sector: a short baseline for predicting transits years ahead.",
+    "Transit photometry gives no mass: on its own it cannot prove the companion is a planet rather than a brown dwarf or small star.",
+    "The pipeline's (SPOC PDCSAP) aperture, background and crowding corrections were taken on trust.",
+    "The planet's own glow, its secondary eclipse and the star's tidal distortion were not modelled."
+  ],
+  "open_questions": [
+    "How much does a limb-darkened transit model change the radius ratio?",
+    "Do later TESS sectors give the same period, or is the orbit slowly changing?",
+    "Can the secondary eclipse (the planet passing behind the star) be detected in these data?"
+  ],
+  "hypotheses": null,
+  "notes": "E2E note: the dips repeat every ~0.94 d.",
+  "answers": {},
+  "predictions": {}
+}
