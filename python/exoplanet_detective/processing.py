@@ -32,6 +32,10 @@ QUALITY_FLAGS: dict[int, str] = {
 }
 
 
+#: ~0.9 s; far above timestamp rounding (<= 1e-6 d), far below the cadence.
+EDGE_TOLERANCE_DAYS = 1e-5
+
+
 def describe_quality(value: int) -> list[str]:
     """Names of all quality bits set in ``value``."""
     return [name for bit, name in QUALITY_FLAGS.items() if int(value) & bit]
@@ -74,7 +78,10 @@ def running_median(time: np.ndarray, flux: np.ndarray, window_days: float) -> np
     """
     time = np.asarray(time, float)
     flux = np.asarray(flux, float)
-    half = window_days / 2.0
+    # The default windows are exact multiples of the 2-minute cadence, so points sit
+    # exactly on the window edge. A 1-second tolerance makes membership independent of
+    # floating-point rounding (FITS vs CSV vs JSON copies of the same timestamps).
+    half = window_days / 2.0 + EDGE_TOLERANCE_DAYS
     lo = np.searchsorted(time, time - half, side="left")
     hi = np.searchsorted(time, time + half, side="right")
     out = np.empty_like(flux)
