@@ -304,6 +304,7 @@ table.sci tr:last-child td { border-bottom: none; }
 /* --------------------------------------------------------------------- printing */
 @media print {
   @page { size: A4; margin: 16mm 15mm; }
+  :root { color-scheme: light; }
   html, body { background: #fff !important; color: #111 !important; }
   .no-print, header.site, footer.site, nav { display: none !important; }
   .print-root { color: #111; }
