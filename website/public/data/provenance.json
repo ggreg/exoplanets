@@ -1,0 +1,140 @@
+{
+  "schema": "exoplanet-detective/provenance/v1",
+  "created_utc": "2026-12-14T02:35:32+00:00",
+  "created_by": "scripts/prepare_data.py (exoplanet_detective 1.0.0, lightkurve 2.6.0)",
+  "attribution": "This project includes data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for the TESS mission is provided by the NASA Explorer Program. Light curve produced by the TESS Science Processing Operations Center (SPOC) at NASA Ames Research Center (Jenkins et al. 2016).",
+  "product": {
+    "target": "TIC 100100827",
+    "tic_id": 100100827,
+    "mission": "TESS",
+    "sector": 2,
+    "camera": 2,
+    "ccd": 2,
+    "pipeline": "NASA/Ames",
+    "pipeline_version": "spoc-5.0.11-20200915",
+    "data_release": 42,
+    "author": "SPOC",
+    "flux_column": "PDCSAP_FLUX",
+    "flux_unit": "electron / s",
+    "time_format": "BTJD = BJD(TDB) - 2457000.0",
+    "time_system": "TDB",
+    "time_reference": "SOLARSYSTEM",
+    "exposure_seconds": 120.0,
+    "ra_deg": 24.3543062905944,
+    "dec_deg": -45.6778823650122,
+    "tess_mag": 8.82870007,
+    "date_obs_start": "2018-08-23T14:38:25.052",
+    "date_obs_end": "2018-09-20T00:24:59.262",
+    "crowdsap": 0.98724049,
+    "flfrcsap": 0.94842738,
+    "cdpp_1hr_ppm": 164.5799408,
+    "filename": "tess2018234235059-s0002-0000000100100827-0121-s_lc.fits",
+    "mast_obs_id": "tess2018234235059-s0002-0000000100100827-0121-s",
+    "mast_obsid": "60867790",
+    "mast_dataURI": "mast:TESS/product/tess2018234235059-s0002-0000000100100827-0121-s_lc.fits",
+    "mast_productFilename": "tess2018234235059-s0002-0000000100100827-0121-s_lc.fits",
+    "mast_proposal_id": "G011112_G011183_G011132_G011250",
+    "mast_provenance_name": "SPOC"
+  },
+  "archive": {
+    "name": "MAST - Mikulski Archive for Space Telescopes",
+    "data_uri": "mast:TESS/product/tess2018234235059-s0002-0000000100100827-0121-s_lc.fits",
+    "download_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018234235059-s0002-0000000100100827-0121-s_lc.fits",
+    "portal_url": "https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html?searchQuery=TIC%20100100827",
+    "collection_doi": "10.17909/t9-nmc8-f686",
+    "collection_doi_note": "MAST DOI for the TESS 2-minute light-curve collection (all sectors).",
+    "n_products_matching_target": 51,
+    "selection_rule": "author == 'SPOC' and exptime == 120 s and sector == 2 (must be unique)"
+  },
+  "identity_checks": {
+    "tic_id_matches_wasp18": true,
+    "sector_is_2": true,
+    "cadence_is_120s": true,
+    "pipeline_is_spoc": true,
+    "time_system_is_tdb": true,
+    "has_observations": true
+  },
+  "files": {
+    "fits": {
+      "name": "tess2018234235059-s0002-0000000100100827-0121-s_lc.fits",
+      "sha256": "9e83d10406a7ee0274409cd19f39857abbadfbe907e0a1f033d18c00136b0c7b",
+      "bytes": 2004480,
+      "kept_in_git": false
+    },
+    "offline_csv": {
+      "path": "data/processed/wasp18_tess_s0002_spoc_120s.csv",
+      "sha256": "92b62b63e87a0ae5e2ec06de49188838260b680d8a7f2f7fdc6ff2ededce9429",
+      "bytes": 782552,
+      "n_rows": 18699,
+      "columns": {
+        "time_btjd": "BJD(TDB) - 2457000.0, days, mid-cadence, barycentric-corrected by SPOC",
+        "pdcsap_flux": "Pre-search Data Conditioning SAP flux, e-/s (systematics-corrected, crowding-corrected)",
+        "pdcsap_flux_err": "1-sigma uncertainty of pdcsap_flux, e-/s",
+        "sap_flux": "Simple Aperture Photometry flux, e-/s (before systematics correction)",
+        "quality": "SPOC QUALITY bit mask; 0 means no known issue"
+      }
+    },
+    "target_pixel_fits": {
+      "name": "tess2018234235059-s0002-0000000100100827-0121-s_tp.fits",
+      "sha256": "e85db6d4f2630330921709c2e0fdc5c4d4628c25fd02d59f5f42960c94399599",
+      "kept_in_git": false
+    }
+  },
+  "contents": {
+    "n_cadences": 18699,
+    "n_missing_flux": 400,
+    "n_quality_flagged": 400,
+    "quality_value_counts": {
+      "0": 18299,
+      "16": 1,
+      "32": 28,
+      "128": 321,
+      "160": 19,
+      "164": 30,
+      "168": 1
+    },
+    "quality_bits_present": [
+      "Argabrightening (zero-crossing)",
+      "Coarse pointing",
+      "Earth point",
+      "Manual exclude",
+      "Momentum dump (desaturation)"
+    ],
+    "time_start_btjd": 1354.10595154025,
+    "time_end_btjd": 1381.51745897754
+  },
+  "transformations_from_fits_to_csv": [
+    "Selected columns TIME, PDCSAP_FLUX, PDCSAP_FLUX_ERR, SAP_FLUX, QUALITY from the LIGHTCURVE extension.",
+    "Kept every cadence (no quality filtering, no normalisation, no detrending).",
+    "Rounded time to 1e-7 d and fluxes to 1e-3 e-/s (far below the measurement noise)."
+  ],
+  "analysis_processing_defaults": [
+    {
+      "step": "quality filter",
+      "detail": "kept cadences with finite PDCSAP flux and quality == 0",
+      "n_in": 18699,
+      "n_missing_flux": 400,
+      "n_flagged_with_flux": 0,
+      "n_out": 18299
+    },
+    {
+      "step": "normalise",
+      "detail": "divided by median flux",
+      "median_flux": 47753.203
+    },
+    {
+      "step": "outlier rejection",
+      "detail": "removed points more than 5.0 robust sigma from the median of their neighbours within +-18 min",
+      "n_in": 18299,
+      "n_removed": 10,
+      "n_out": 18289
+    },
+    {
+      "step": "detrend",
+      "detail": "divided by running median, window 1.0 d (in-transit points masked and interpolated)",
+      "window_days": 1.0,
+      "scatter_before_ppm": 657.1,
+      "scatter_after_ppm": 648.1
+    }
+  ]
+}

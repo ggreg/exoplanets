@@ -1,0 +1,101 @@
+{
+  "star": "WASP-18",
+  "tic_id": "TIC 100100827",
+  "retrieved": "2026-12-13",
+  "source": "NASA Exoplanet Archive, Planetary Systems (ps) and Composite Parameters (pscomppars) tables, via TAP",
+  "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/WASP-18",
+  "purpose": "Properties of the STAR, measured independently of our transit analysis (spectroscopy, parallax, stellar models). A stellar radius is the one external ingredient needed to turn Rp/R* into a planet radius.",
+  "adopted_radius": {
+    "value_solar": 1.319,
+    "err_plus_solar": 0.061,
+    "err_minus_solar": 0.062,
+    "citation": "Cortés-Zuleta et al. 2020",
+    "url": "https://ui.adsabs.harvard.edu/abs/2020A&A...636A..98C/abstract",
+    "why": "Stellar radius of the NASA Exoplanet Archive default parameter set."
+  },
+  "other_published_radii": [
+    {
+      "value_solar": 1.23,
+      "err_solar": 0.047,
+      "citation": "Southworth et al. 2009",
+      "published": "2009-12"
+    },
+    {
+      "value_solar": 1.222,
+      "err_solar": 0.043,
+      "citation": "Southworth 2010",
+      "published": "2010-11"
+    },
+    {
+      "value_solar": 1.36,
+      "err_solar": 0.055,
+      "citation": "Triaud et al. 2010",
+      "published": "2010-12"
+    },
+    {
+      "value_solar": 1.228,
+      "err_solar": 0.043,
+      "citation": "Southworth 2012",
+      "published": "2012-10"
+    },
+    {
+      "value_solar": 1.29,
+      "err_solar": 0.05,
+      "citation": "Stassun et al. 2017",
+      "published": "2017-03"
+    },
+    {
+      "value_solar": 1.216,
+      "err_solar": 0.067,
+      "citation": "Bonomo et al. 2017",
+      "published": "2017-06"
+    },
+    {
+      "value_solar": 1.35,
+      "err_solar": 0.07,
+      "citation": "ExoFOP",
+      "published": "2017-07"
+    },
+    {
+      "value_solar": 1.34658,
+      "err_solar": 0.069463,
+      "citation": "TICv8",
+      "published": "2019-03"
+    },
+    {
+      "value_solar": 1.26,
+      "err_solar": 0.04,
+      "citation": "Shporer et al. 2019",
+      "published": "2019-05"
+    },
+    {
+      "value_solar": 1.23,
+      "err_solar": null,
+      "citation": "Pearson 2019",
+      "published": "2019-12"
+    },
+    {
+      "value_solar": 1.319,
+      "err_solar": 0.061,
+      "citation": "Cortés-Zuleta et al. 2020",
+      "published": "2020-04"
+    },
+    {
+      "value_solar": 1.2561,
+      "err_solar": 0.0079,
+      "citation": "Deline et al. 2025",
+      "published": "2025-07"
+    },
+    {
+      "value_solar": 1.319,
+      "err_solar": 0.061,
+      "citation": "Cortés-Zuleta et al. 2020",
+      "published": "2026-08"
+    }
+  ],
+  "effective_temperature_k": 6432.0,
+  "mass_solar": 1.294,
+  "distance_pc": 123.483,
+  "v_mag": 9.28,
+  "tess_mag": 8.8287
+}
