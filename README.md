@@ -4,11 +4,11 @@
 rediscovers the exoplanet **WASP-18 b** from real NASA TESS observations: first in an interactive
 website, then in a Python notebook that reproduces every number.
 
-![Landing page](docs/screenshots/01-landing.png)
+![Landing page](docs/screenshots/01-landing.jpg)
 
 | | |
 |---|---|
-| ![Mission Control](docs/screenshots/02-mission-control.png) | ![Comparison with published values](docs/screenshots/04-chapter6-verify.png) |
+| ![Mission Control](docs/screenshots/02-mission-control.jpg) | ![Comparison with published values](docs/screenshots/04-chapter6-verify.jpg) |
 
 ## What is in here
 
