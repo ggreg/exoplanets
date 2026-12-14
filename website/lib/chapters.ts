@@ -18,7 +18,7 @@ export const CHAPTERS: ChapterInfo[] = [
     question: "How can astronomers discover a planet that they cannot see?",
     blurb: "Build a star and a planet, tilt the orbit, and watch the starlight change.",
     accent: "violet",
-    minutes: 15,
+    minutes: 25,
   },
   {
     n: 2,

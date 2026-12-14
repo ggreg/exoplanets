@@ -42,3 +42,33 @@ export function ChapterGrid() {
     </ol>
   );
 }
+
+/** The seven chapters as a story, in order. Not a menu: only the next step is a link. */
+export function StoryPath() {
+  const p = useProgress();
+  const hydrated = useHydrated();
+  const next = hydrated ? CHAPTERS.find((c) => !p.completed[`ch${c.n}`]) : CHAPTERS[0];
+  return (
+    <ol className="relative mx-auto max-w-2xl">
+      <span aria-hidden="true" className="absolute bottom-6 left-[1.05rem] top-6 w-px bg-line" />
+      {CHAPTERS.map((c) => {
+        const done = hydrated && p.completed[`ch${c.n}`];
+        const isNext = next?.n === c.n;
+        return (
+          <li key={c.n} className="relative flex gap-5 py-4">
+            <span className={`num relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full border text-sm ${done ? "border-cyan/50 bg-ink-800 text-cyan" : isNext ? "border-amber bg-amber text-ink-900" : "border-line bg-ink-800 text-paper-mute"}`}>{done ? "✓" : c.n}</span>
+            <div>
+              <p className={`font-display text-xl leading-snug ${isNext || done ? "text-paper" : "text-paper-dim"}`}>{c.question}</p>
+              <p className="mt-1 text-sm leading-relaxed text-paper-mute">{c.blurb}</p>
+              {isNext && (
+                <Link href={chapterHref(c.n)} className="link mt-2 inline-block text-sm">
+                  {c.n === 1 ? "Start here" : "Continue here"} →
+                </Link>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
