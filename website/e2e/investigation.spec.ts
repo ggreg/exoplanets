@@ -37,7 +37,9 @@ test("landing page renders, links to chapter 1, and has no console errors", asyn
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Discover a world");
   await expect(page.getByText("Illustration · not data").first()).toBeVisible();
   await shot(page, "01-landing");
-  await page.getByRole("link", { name: /Begin the investigation/ }).click();
+  // the homepage is a single path: no links to tools or to later chapters
+  await expect(page.locator("main").getByRole("link", { name: /Mission Control|Chapter [2-7]/ })).toHaveCount(0);
+  await page.getByRole("link", { name: /Begin the investigation/ }).first().click();
   await expect(page).toHaveURL(/\/chapter\/1\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("The Invisible Planet");
   expect(errors).toEqual([]);
@@ -47,7 +49,7 @@ test("every chapter and page loads without errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(`${page.url()}: ${e.message}`));
   page.on("console", (m) => m.type() === "error" && errors.push(`${page.url()}: ${m.text()}`));
-  for (const p of ["/chapter/1/", "/chapter/2/", "/chapter/3/", "/chapter/4/", "/chapter/5/", "/chapter/6/", "/chapter/7/", "/mission-control/", "/report/", "/method/"]) {
+  for (const p of ["/chapter/1/", "/chapter/2/", "/chapter/3/", "/chapter/4/", "/chapter/5/", "/chapter/6/", "/chapter/7/", "/mission-control/", "/report/", "/method/", "/explore/"]) {
     await page.goto(p, { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await shot(page, `page-${p.replaceAll("/", "-").replace(/^-|-$/g, "")}`, true);

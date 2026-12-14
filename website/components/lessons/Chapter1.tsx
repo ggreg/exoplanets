@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import DepthChallenge from "@/components/astronomy/DepthChallenge";
+import { LightCatcher, SeparationLab } from "@/components/astronomy/FaintnessLab";
 import OrbitLab from "@/components/astronomy/OrbitLab";
 import TransitOdds from "@/components/astronomy/TransitOdds";
 import { Callout } from "@/components/ui/Controls";
@@ -21,18 +22,100 @@ export default function Chapter1() {
     >
       <Section title="Why you can’t just take a picture" kicker="The problem">
         <p>
-          Point a telescope at a nearby star and you might hope to see its planets as little dots beside it. Two things stand in the way, and both are brutal.
+          Point a telescope at a nearby star and you might hope to see its planets as little dots beside it. It almost never works. To see why, we will build the answer in four small steps, starting from something you already know.
         </p>
-        <ul>
-          <li>
-            <strong>Contrast.</strong> A planet makes no light of its own in visible wavelengths; it only reflects a sliver of its star’s. Seen from far away, Jupiter is roughly a <em>billion</em> times fainter than the Sun. Finding it is like spotting a firefly sitting on the rim of a lighthouse lamp.
-          </li>
-          <li>
-            <strong>Separation.</strong> Stars are so distant that a whole planetary system shrinks to a single point. The firefly and the lighthouse are in another city — and they are a hand’s width apart.
-          </li>
-        </ul>
+
+        <h3>Step 1 · Things that shine, and things that are lit</h3>
         <p>
-          A few planets <em>have</em> been photographed directly: young, still-glowing giants orbiting far from their stars, caught with instruments that block the starlight. For the overwhelming majority — and especially for planets that hug their star — astronomers need a trick.
+          Objects you can see fall into two groups. Some <strong>make their own light</strong>: a candle flame, a lamp, the Sun. Others are visible only because light from somewhere else <strong>bounces off them</strong> into your eye: this page, a tree, your hand.
+        </p>
+        <p>
+          The Moon is the best example in the sky. It looks bright, but it makes no light at all. Moonlight is sunlight that has hit grey rock and bounced. That is why the Moon has phases: you see only the part that is both lit by the Sun and turned towards you.
+        </p>
+        <p>
+          A star is a lamp. A planet is like the Moon: in the light our eyes can see, it shines only by <strong>reflecting</strong> its star. So the question “how bright is a planet?” becomes a simpler one: <em>how much of its star’s light does it catch?</em>
+        </p>
+
+        <h3>Step 2 · How much starlight does a planet catch?</h3>
+        <p>
+          A star sends light out equally in every direction. Picture the light that left the star one moment ago: it now forms a thin shell, like the skin of a balloon, with the star at the centre. As the shell travels outwards it grows, and the same amount of light is spread over a bigger and bigger surface.
+        </p>
+        <p>
+          When the shell reaches a planet at distance <Equation tex="d" />, it is a sphere of radius <Equation tex="d" />. The surface area of a sphere is <Equation tex="4\pi d^2" />. The planet blocks a small circular patch of that shell, a disk with the planet’s radius <Equation tex="R" /> and area <Equation tex="\pi R^2" />. The fraction of the star’s light that lands on the planet is one area divided by the other:
+        </p>
+        <Equation block tex="\text{fraction caught} \;=\; \frac{\pi R^2}{4\pi d^2} \;=\; \left(\frac{R}{2d}\right)^{2}" label="Area of the planet’s disk divided by the area of the whole shell of light. The π cancels." />
+
+        <Prediction
+          id="ch1-twice-as-far"
+          prompt="Move a planet twice as far from its star, without changing its size. How much starlight does it catch now?"
+          choices={[
+            { value: "half", label: "Half as much" },
+            { value: "quarter", label: "A quarter as much" },
+            { value: "eighth", label: "An eighth as much" },
+            { value: "same", label: "The same amount" },
+          ]}
+          correct="quarter"
+          explanation={
+            <>
+              <p>
+                A quarter. The distance <Equation tex="d" /> is squared in the formula, because the light is spread over an <em>area</em>. Twice as far means the shell of light has four times the surface, so each patch of it gets a quarter of the light. Three times as far gives a ninth. This is called an <strong>inverse-square law</strong>, and it is the reason a torch looks dim from across a field.
+              </p>
+            </>
+          }
+        />
+
+        <p>
+          Now put in real numbers for Jupiter, using standard form. Its radius is about <Equation tex="7 \times 10^{4}" /> km and it orbits <Equation tex="7.8 \times 10^{8}" /> km from the Sun:
+        </p>
+        <Equation block tex="\frac{R}{2d} = \frac{7\times10^{4}}{2 \times 7.8\times10^{8}} \approx 4.5\times10^{-5} \qquad\Rightarrow\qquad \left(4.5\times10^{-5}\right)^{2} \approx 2\times10^{-9}" label="Jupiter catches about two billionths of the Sun’s light." />
+        <p>
+          Jupiter’s clouds reflect roughly half of what arrives and absorb the rest. Half of two billionths is <strong>one billionth</strong>. Seen from far away, Jupiter is about a billion times fainter than the Sun. (This is an estimate: a planet does not reflect equally in all directions, but the size of the answer is right.)
+        </p>
+        <p>Check it yourself, and then try other planets:</p>
+
+        <Figure kind="illustration" title="Light catcher: how faint is a planet next to its star?" caption="A calculation from geometry, not a measurement: the fraction of a star’s light that falls on a planet’s disk, times the share the planet reflects.">
+          <LightCatcher />
+        </Figure>
+
+        <Callout title="Notice" tone="cyan">
+          <p>
+            Earth is smaller than Jupiter but closer to the Sun, and it still comes out several times fainter. A giant planet very close to its star catches far more light, tens of thousands of times more than Jupiter does. Hold on to that thought: being close creates a different problem, in Step 4.
+          </p>
+        </Callout>
+
+        <h3>Step 3 · A faint light beside a bright one</h3>
+        <p>
+          Faint things are not impossible to see. Telescopes photograph galaxies far fainter than Jupiter would be. The trouble is the <strong>neighbour</strong>. At night, try to see a person standing next to a car with its headlights pointed at you: the person is lit well enough, but the glare hides them.
+        </p>
+        <p>
+          A telescope has glare too. No telescope makes a perfectly sharp point out of a star. Every star in a picture is a small <strong>blur</strong> with a faint halo around it. A halo that is only a millionth as bright as the star is still a thousand times brighter than our planet.
+        </p>
+
+        <h3>Step 4 · …and they are very close together</h3>
+        <p>
+          How far apart do the star and planet <em>look</em>? What matters is an angle. An object looks smaller the further away it is, and for small angles the rule is simple:
+        </p>
+        <Equation block tex="\text{angle} \;\approx\; \frac{\text{size}}{\text{distance}}" label="Twice as far away, half the angle. Here “size” is the gap between star and planet, and “distance” is how far the star is from us." />
+        <p>
+          Stars are extremely far away, so these angles are tiny. Astronomers measure them in <strong>arcseconds</strong>: one degree cut into 3600 equal parts. The sharpest detail the Hubble Space Telescope can show in visible light is about 0.05 arcseconds. Compare that with the gap you would need to see:
+        </p>
+
+        <Figure kind="illustration" title="How far apart do they look?" caption="A calculation from geometry, not a measurement. The dashed circle is a blur of 0.05 arcseconds; the planet is drawn far brighter than it would really appear.">
+          <SeparationLab />
+        </Figure>
+
+        <p>
+          Jupiter seen from ten light-years away would sit clear of the star’s blur, but a billion times fainter and inside its halo. A giant planet close to its star is brighter, but the gap shrinks to less than a hundredth of the blur: star and planet become <strong>one dot</strong>.
+        </p>
+
+        <Callout title="Putting it together" tone="amber">
+          <p>
+            Photographing a planet is like trying to spot a firefly sitting on the rim of a lighthouse lamp, from another city. The firefly is lit, but it is a billion times fainter than the lamp, and from that far away the two are in the same place.
+          </p>
+        </Callout>
+
+        <p>
+          A few planets <em>have</em> been photographed directly: young giants that still glow with their own heat, orbiting far from their stars, caught with instruments that block the starlight. For the overwhelming majority, and especially for planets that hug their star, astronomers need a trick.
         </p>
         <Callout title="The trick" tone="violet">
           <p>

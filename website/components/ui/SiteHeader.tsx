@@ -63,6 +63,7 @@ export default function SiteHeader() {
               </ol>
             </div>
           </div>
+          {link("/explore/", "Explore")}
           {link("/mission-control/", "Mission Control")}
           {link("/report/", "Report")}
           {link("/method/", "Data & method")}
@@ -84,7 +85,8 @@ export default function SiteHeader() {
             ))}
           </ol>
           <div className="mt-2 flex flex-wrap gap-1 border-t border-line-soft pt-2">
-            {link("/mission-control/", "Mission Control")}
+            {link("/explore/", "Explore")}
+          {link("/mission-control/", "Mission Control")}
             {link("/report/", "Report")}
             {link("/method/", "Data & method")}
           </div>

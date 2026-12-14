@@ -1,6 +1,6 @@
 {
   "schema": "exoplanet-detective/report/v1",
-  "generated_utc": "2026-12-14T03:46:55Z",
+  "generated_utc": "2026-12-14T04:21:34Z",
   "generator": "Exoplanet Detective website",
   "author": null,
   "target": {
@@ -51,7 +51,7 @@
       "n_periods": 68125,
       "n_points": 3727,
       "pre_binning_minutes": 10,
-      "ran_at": "2026-12-14T03:46:49.271Z"
+      "ran_at": "2026-12-14T04:21:28.944Z"
     },
     "peaks": [
       {

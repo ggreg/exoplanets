@@ -1,6 +1,5 @@
-import Link from "next/link";
 import HeroTransit from "@/components/ui/HeroTransit";
-import { ChapterGrid, StartButton } from "@/components/ui/HomeProgress";
+import { StartButton, StoryPath } from "@/components/ui/HomeProgress";
 
 const FACTS = [
   ["Target", "WASP-18", "a star in the southern constellation Phoenix"],
@@ -27,9 +26,6 @@ export default function Home() {
             </p>
             <div className="mt-9 flex animate-rise flex-wrap items-center gap-3">
               <StartButton />
-              <Link href="/mission-control/" className="btn !px-5 !py-3 !text-base">
-                Open Mission Control
-              </Link>
             </div>
             <p className="mt-5 text-sm text-paper-mute">Seven chapters · about two hours · nothing to install · your work stays on this device</p>
           </div>
@@ -87,35 +83,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6" aria-labelledby="chapters">
-        <p className="eyebrow">The investigation</p>
-        <h2 id="chapters" className="mb-8 mt-3 font-display text-4xl font-medium tracking-tight text-paper">
-          Seven chapters
-        </h2>
-        <ChapterGrid />
-      </section>
-
-      <section className="mx-auto grid max-w-7xl gap-4 px-4 py-16 sm:px-6 lg:grid-cols-3" aria-label="Tools">
-        <Link href="/mission-control/" className="panel group p-7 transition-colors hover:border-ink-500 lg:col-span-2">
-          <p className="eyebrow text-amber">Workspace</p>
-          <h3 className="mt-3 font-display text-3xl text-paper">Mission Control</h3>
-          <p className="mt-3 max-w-2xl leading-relaxed text-paper-dim">
-            The whole analysis on one screen: the light curve, a period search that runs in your browser, the folded transit, measurements, your notes and a report builder. Linked plots — choose a period and everything updates.
-          </p>
-          <p className="mt-5 text-sm text-amber">Open the workspace →</p>
-        </Link>
-        <div className="panel p-7">
-          <p className="eyebrow text-violet">Python</p>
-          <h3 className="mt-3 font-display text-3xl text-paper">The notebook</h3>
-          <p className="mt-3 leading-relaxed text-paper-dim">The same investigation in code: download the data from NASA’s archive yourself and reproduce every number with Lightkurve and Astropy.</p>
-          <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <a className="link" href="https://colab.research.google.com/github/ggreg/exoplanets/blob/main/notebooks/01_rediscover_wasp18b.ipynb" target="_blank" rel="noreferrer">
-              Open in Colab
-            </a>
-            <a className="link" href="https://github.com/ggreg/exoplanets/blob/main/notebooks/01_rediscover_wasp18b.ipynb" target="_blank" rel="noreferrer">
-              View on GitHub
-            </a>
-          </p>
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6" aria-labelledby="path">
+        <div className="mx-auto max-w-2xl">
+          <p className="eyebrow">How it will go</p>
+          <h2 id="path" className="mt-3 font-display text-4xl font-medium tracking-tight text-paper">
+            Seven questions, in order
+          </h2>
+          <p className="mt-4 leading-relaxed text-paper-dim">Each chapter answers one question and hands you the next. You do not need to choose anything: start at the first, and keep going.</p>
+        </div>
+        <div className="mt-8">
+          <StoryPath />
+        </div>
+        <div className="mx-auto mt-10 max-w-2xl">
+          <StartButton />
         </div>
       </section>
     </>
