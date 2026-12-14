@@ -37,3 +37,7 @@
 - The specification's approximate depth (0.9333 %) and duration do not match the NASA Exoplanet
   Archive entry; archive values are used.
 - The site is not deployed anywhere; it is built as a static export ready for any host.
+
+## Documentation
+
+- The bibliographic details (journal, volume, page) in `docs/SCIENTIFIC_METHOD.md` were written from memory and not re-checked against ADS. The citations shown on the website come from the NASA Exoplanet Archive.
