@@ -1,4 +1,5 @@
 "use client";
+import { ANALYTICS_ENABLED } from "@/lib/analytics";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Callout } from "@/components/ui/Controls";
@@ -200,7 +201,14 @@ export default function MethodPage() {
         </p>
 
         <h3>Privacy</h3>
-        <p>There are no accounts, cookies, analytics or adverts. Notes, predictions and results are stored in your browser’s local storage and leave the device only if you export them.</p>
+        {ANALYTICS_ENABLED ? (
+          <p>
+            There are no accounts, cookies or adverts. Page visits are counted with{" "}
+            <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noreferrer">GoatCounter</a>, which records which page was opened, the referring site, and the browser, screen size and country, without cookies and without storing anything that identifies you. Notes, predictions and results are stored in your browser’s local storage and leave the device only if you export them; they are never sent to the counter.
+          </p>
+        ) : (
+          <p>There are no accounts, cookies, analytics or adverts. Notes, predictions and results are stored in your browser’s local storage and leave the device only if you export them.</p>
+        )}
 
         <h3>Reproduce it</h3>
         <p>
