@@ -1,0 +1,316 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/* ------------------------------------------------------------------ design tokens */
+@theme {
+  --color-ink-950: #050814;
+  --color-ink-900: #080c1c;
+  --color-ink-850: #0c1124;
+  --color-ink-800: #11172d;
+  --color-ink-700: #19203a;
+  --color-ink-600: #252d4a;
+  --color-ink-500: #38426494;
+  --color-line: #232b47;
+  --color-line-soft: #1a2139;
+
+  --color-paper: #f4efe4;
+  --color-paper-dim: #c9c5ba;
+  --color-paper-mute: #8f93a6;
+
+  --color-violet: #a895ff;
+  --color-violet-deep: #6f5bd6;
+  --color-cyan: #63d2e8;
+  --color-cyan-deep: #2a8fa6;
+  --color-amber: #f3b54a;
+  --color-amber-deep: #b97a16;
+  --color-rose: #f0768a;
+  --color-star: #ffd98a;
+
+  --font-display: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-twinkle: twinkle 5s ease-in-out infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 0.9; }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink-900);
+}
+
+body {
+  background:
+    radial-gradient(1200px 700px at 85% -10%, rgba(111, 91, 214, 0.16), transparent 60%),
+    radial-gradient(900px 600px at -10% 20%, rgba(42, 143, 166, 0.10), transparent 60%),
+    var(--color-ink-900);
+  background-attachment: fixed;
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(168, 149, 255, 0.35);
+}
+
+/* Visible focus everywhere, for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Component classes live in the components layer so Tailwind utilities can override them. */
+@layer components {
+/* ---------------------------------------------------------------------- prose */
+.prose-sci {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-paper-dim);
+}
+.prose-sci > * + * { margin-top: 1.15em; }
+.prose-sci strong { color: var(--color-paper); font-weight: 600; }
+.prose-sci em { color: var(--color-paper); }
+.prose-sci a:not(.btn), .link {
+  color: var(--color-cyan);
+  text-decoration: underline;
+  text-decoration-color: rgba(99, 210, 232, 0.35);
+  text-underline-offset: 3px;
+}
+.prose-sci a:not(.btn):hover, .link:hover { text-decoration-color: var(--color-cyan); }
+.prose-sci h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--color-paper);
+  margin-top: 2.2em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.prose-sci ul { list-style: none; padding-left: 0; }
+.prose-sci ul > li { position: relative; padding-left: 1.4em; margin-top: 0.5em; }
+.prose-sci ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.2em;
+  top: 0.72em;
+  width: 0.45em;
+  height: 1px;
+  background: var(--color-amber);
+}
+.prose-sci ol { list-style: decimal; padding-left: 1.3em; }
+.prose-sci ol > li { margin-top: 0.5em; padding-left: 0.3em; }
+.prose-sci ol > li::marker { color: var(--color-amber); font-family: var(--font-mono); font-size: 0.85em; }
+.prose-sci code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--color-ink-700);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  color: var(--color-paper);
+}
+
+.lede {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.5;
+  color: var(--color-paper);
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-paper-mute);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.katex { font-size: 1.08em; color: var(--color-paper); }
+.katex-display { margin: 0; overflow-x: auto; overflow-y: hidden; padding: 0.3em 0; }
+
+/* ------------------------------------------------------------------ components */
+.panel {
+  background: linear-gradient(180deg, rgba(25, 32, 58, 0.72), rgba(17, 23, 45, 0.72));
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  border-radius: 999px;
+  padding: 0.55em 1.15em;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid var(--color-line);
+  background: var(--color-ink-700);
+  color: var(--color-paper);
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) { background: var(--color-ink-600); border-color: #3a4570; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary {
+  background: var(--color-amber);
+  border-color: var(--color-amber);
+  color: #1b1403;
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled) { background: #ffc766; border-color: #ffc766; }
+.btn-ghost { background: transparent; }
+.btn-sm { padding: 0.35em 0.8em; font-size: 0.8rem; }
+.btn[aria-pressed="true"] {
+  background: rgba(99, 210, 232, 0.14);
+  border-color: var(--color-cyan-deep);
+  color: var(--color-cyan);
+}
+
+.field {
+  width: 100%;
+  background: var(--color-ink-850);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 0.6em 0.8em;
+  color: var(--color-paper);
+  font-size: 0.95rem;
+}
+.field::placeholder { color: #6b7088; }
+.field:focus { border-color: var(--color-cyan-deep); outline: none; box-shadow: 0 0 0 3px rgba(99, 210, 232, 0.15); }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track { height: 3px; background: var(--color-ink-600); border-radius: 2px; }
+input[type="range"]::-moz-range-track { height: 3px; background: var(--color-ink-600); border-radius: 2px; }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px; margin-top: -6.5px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  border: 2px solid var(--color-ink-900);
+  box-shadow: 0 0 0 1px var(--color-amber);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--color-amber); border: 2px solid var(--color-ink-900);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.3em 0.7em;
+  border-radius: 999px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge-real { color: var(--color-cyan); border-color: rgba(99, 210, 232, 0.4); background: rgba(99, 210, 232, 0.07); }
+.badge-illustration { color: var(--color-violet); border-color: rgba(168, 149, 255, 0.4); background: rgba(168, 149, 255, 0.07); }
+.badge-simulated { color: var(--color-amber); border-color: rgba(243, 181, 74, 0.4); background: rgba(243, 181, 74, 0.07); }
+.badge-photo { color: var(--color-paper-dim); border-color: rgba(201, 197, 186, 0.35); background: rgba(201, 197, 186, 0.06); }
+
+table.sci {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+table.sci th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-paper-mute);
+  font-weight: 500;
+  padding: 0.6em 0.8em;
+  border-bottom: 1px solid var(--color-line);
+}
+table.sci td { padding: 0.6em 0.8em; border-bottom: 1px solid var(--color-line-soft); color: var(--color-paper-dim); }
+table.sci td.num, table.sci th.num { text-align: right; }
+table.sci tr:last-child td { border-bottom: none; }
+
+.sr-only-focusable:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+}
+
+/* Starfield (pure CSS, static unless motion is allowed) */
+.starfield {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.8), transparent 60%),
+    radial-gradient(1px 1px at 27% 62%, rgba(255,255,255,0.55), transparent 60%),
+    radial-gradient(1.5px 1.5px at 41% 31%, rgba(255,236,200,0.8), transparent 60%),
+    radial-gradient(1px 1px at 58% 78%, rgba(255,255,255,0.5), transparent 60%),
+    radial-gradient(1px 1px at 66% 12%, rgba(200,220,255,0.75), transparent 60%),
+    radial-gradient(1.5px 1.5px at 79% 44%, rgba(255,255,255,0.7), transparent 60%),
+    radial-gradient(1px 1px at 91% 70%, rgba(255,255,255,0.55), transparent 60%),
+    radial-gradient(1px 1px at 6% 84%, rgba(200,220,255,0.6), transparent 60%),
+    radial-gradient(1px 1px at 34% 90%, rgba(255,255,255,0.45), transparent 60%),
+    radial-gradient(1px 1px at 49% 8%, rgba(255,255,255,0.6), transparent 60%),
+    radial-gradient(1px 1px at 72% 88%, rgba(255,236,200,0.55), transparent 60%),
+    radial-gradient(1px 1px at 96% 22%, rgba(255,255,255,0.6), transparent 60%);
+  background-size: 620px 520px;
+}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------- printing */
+@media print {
+  @page { size: A4; margin: 16mm 15mm; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .no-print, header.site, footer.site, nav { display: none !important; }
+  .print-root { color: #111; }
+  .print-root * { color: #111 !important; border-color: #bbb !important; background: transparent !important; box-shadow: none !important; }
+  .print-root .panel { border: 1px solid #bbb; backdrop-filter: none; }
+  .print-root table.sci td, .print-root table.sci th { border-bottom: 1px solid #ccc; }
+  .print-root canvas, .print-root img { max-width: 100%; }
+  .print-break { break-before: page; }
+  .print-avoid { break-inside: avoid; }
+}
