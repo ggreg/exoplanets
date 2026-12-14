@@ -4,6 +4,8 @@
 rediscovers the exoplanet **WASP-18 b** from real NASA TESS observations: first in an interactive
 website, then in a Python notebook that reproduces every number.
 
+**Live site: <http://greg.0x80.net/exoplanets/>**
+
 ![Landing page](docs/screenshots/01-landing.jpg)
 
 | | |
@@ -52,8 +54,8 @@ npm run build
 python3 -m http.server 3000 -d out    # or any static file server
 ```
 
-To host under a sub-path (for example GitHub Pages), build with
-`NEXT_PUBLIC_BASE_PATH=/exoplanets npm run build`.
+The site is deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`
+that touches `website/`. It builds with `NEXT_PUBLIC_BASE_PATH=/exoplanets`.
 
 ## Run the notebook
 

@@ -36,7 +36,6 @@
 
 - The specification's approximate depth (0.9333 %) and duration do not match the NASA Exoplanet
   Archive entry; archive values are used.
-- The site is not deployed anywhere; it is built as a static export ready for any host.
 
 ## Documentation
 
