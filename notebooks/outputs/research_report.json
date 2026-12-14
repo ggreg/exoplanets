@@ -1,6 +1,6 @@
 {
   "schema": "exoplanet-detective/report/v1",
-  "generated_utc": "2026-12-14T02:50:37+00:00",
+  "generated_utc": "2026-12-14T03:41:26+00:00",
   "generator": "exoplanet_detective 1.0.0 (Python)",
   "author": "Isaure",
   "target": {
@@ -41,15 +41,15 @@
       "step": "outlier rejection",
       "detail": "removed points more than 5.0 robust sigma from the median of their neighbours within +-18 min",
       "n_in": 18299,
-      "n_removed": 7,
-      "n_out": 18292
+      "n_removed": 3,
+      "n_out": 18296
     },
     {
       "step": "detrend",
       "detail": "divided by running median, window 1.0 d (in-transit points masked and interpolated)",
       "window_days": 1.0,
-      "scatter_before_ppm": 657.1,
-      "scatter_after_ppm": 648.1
+      "scatter_before_ppm": 657.3,
+      "scatter_after_ppm": 648.2
     }
   ],
   "period_search": {
@@ -72,337 +72,337 @@
       {
         "rank": 1,
         "period": 0.9414748149859613,
-        "power": 256658.76966406667,
-        "sde": 17.12794975993295,
-        "depth": 0.009767806815620256,
+        "power": 256841.8109578752,
+        "sde": 17.132970837831813,
+        "depth": 0.009762033575814306,
         "duration": 0.08333333333333333,
         "transit_time": 1354.4573405950525,
-        "depth_snr": 684.4987576295449,
+        "depth_snr": 684.6879170990532,
         "relation_to_strongest": "same signal"
       },
       {
         "rank": 2,
         "period": 1.8829271563976027,
-        "power": 123491.32810569141,
-        "sde": 8.131241783230275,
-        "depth": 0.009360499941594682,
+        "power": 123473.83750156274,
+        "sde": 8.126621807741518,
+        "depth": 0.00935983558947933,
         "duration": 0.08333333333333333,
         "transit_time": 1354.4573405950525,
-        "depth_snr": 485.48356453086825,
+        "depth_snr": 485.45173236990865,
         "relation_to_strongest": "2 x"
       },
       {
         "rank": 3,
         "period": 2.82441602965457,
-        "power": 85317.79657125917,
-        "sde": 5.552262179539464,
-        "depth": 0.009265525285733574,
+        "power": 85307.526364448,
+        "sde": 5.549248017140458,
+        "depth": 0.009264965567635501,
         "duration": 0.08333333333333333,
         "transit_time": 1355.3990072617191,
-        "depth_snr": 406.36983843768417,
+        "depth_snr": 406.3468621319574,
         "relation_to_strongest": "3 x"
       },
       {
         "rank": 4,
         "period": 3.7659217668877627,
-        "power": 67995.06044392222,
-        "sde": 4.381949102473922,
-        "depth": 0.009188729965548505,
+        "power": 67983.72778101714,
+        "sde": 4.379370628094945,
+        "depth": 0.009187964195815884,
         "duration": 0.08333333333333333,
         "transit_time": 1354.4573405950525,
-        "depth_snr": 363.92130732217413,
+        "depth_snr": 363.892050432241,
         "relation_to_strongest": "4 x"
       },
       {
         "rank": 5,
         "period": 4.7072476835633905,
-        "power": 50358.5860203667,
-        "sde": 3.190440064900651,
-        "depth": 0.009097246293820133,
+        "power": 50350.31353897622,
+        "sde": 3.188584870913082,
+        "depth": 0.009096499053900302,
         "duration": 0.08333333333333333,
         "transit_time": 1355.3990072617191,
-        "depth_snr": 314.21295468274184,
+        "depth_snr": 314.18784002090376,
         "relation_to_strongest": "5 x"
       },
       {
         "rank": 6,
         "period": 1.4122111705636773,
-        "power": 44685.964627306756,
-        "sde": 2.807201357762277,
-        "depth": 0.004994268500185873,
+        "power": 44673.3295696526,
+        "sde": 2.8052177270559833,
+        "depth": 0.004993561925485056,
         "duration": 0.08333333333333333,
         "transit_time": 1355.3990072617191,
-        "depth_snr": 290.1373638797786,
+        "depth_snr": 290.0983057895746,
         "relation_to_strongest": "3/2 x"
       },
       {
         "rank": 7,
         "period": 5.648629803173486,
-        "power": 42023.0411479064,
-        "sde": 2.627295934724109,
-        "depth": 0.00914117831449854,
+        "power": 42020.29971840836,
+        "sde": 2.6260584266008316,
+        "depth": 0.009140876186553692,
         "duration": 0.08333333333333333,
         "transit_time": 1358.2240072617192,
-        "depth_snr": 287.5333573309969,
+        "depth_snr": 287.5244997648696,
         "relation_to_strongest": "6 x"
       },
       {
         "rank": 8,
         "period": 6.590333638183806,
-        "power": 33657.80462668063,
-        "sde": 2.062145855569621,
-        "depth": 0.00914180266063153,
+        "power": 33652.43824411777,
+        "sde": 2.0609761274565477,
+        "depth": 0.009141073849490207,
         "duration": 0.08333333333333333,
         "transit_time": 1354.4573405950525,
-        "depth_snr": 257.7527051474393,
+        "depth_snr": 257.73253088045254,
         "relation_to_strongest": "7 x"
       }
     ]
   },
   "manual_estimate": {
-    "period_days": 0.941369340451867,
+    "period_days": 0.9414038019098793,
     "n_dips": 27,
     "method": "straight line through spotted dip times"
   },
   "measurements": {
-    "period_days": 0.9414589265267731,
-    "period_err_days": 3.7358790662539415e-06,
-    "t0_btjd": 1367.6382453920125,
-    "t0_err_days": 3.2385600237966646e-05,
-    "depth": 0.01049305098382082,
-    "depth_formal_err": 1.84216425968315e-05,
-    "depth_per_transit_err": 2.0142155569636323e-05,
-    "depth_per_transit_std": 0.00010466171046169966,
-    "box_depth": 0.010856366153881303,
-    "duration_days": 0.09078698132491507,
-    "duration_hours": 2.1788875517979616,
-    "duration_formal_err_hours": 0.0031332119343284656,
-    "ingress_hours": 0.29191766697541754,
-    "radius_ratio": 0.10243559432063067,
-    "radius_ratio_err": 9.831619420584388e-05,
+    "period_days": 0.9414591025054634,
+    "period_err_days": 3.7313162914186465e-06,
+    "t0_btjd": 1367.6382439198771,
+    "t0_err_days": 3.234604644107677e-05,
+    "depth": 0.010493420694397836,
+    "depth_formal_err": 1.8437160034095174e-05,
+    "depth_per_transit_err": 2.0258085366940017e-05,
+    "depth_per_transit_std": 0.00010526409935882313,
+    "box_depth": 0.010856925602731882,
+    "duration_days": 0.0907892303727626,
+    "duration_hours": 2.1789415289463023,
+    "duration_formal_err_hours": 0.0031343284887379447,
+    "ingress_hours": 0.29185365253847556,
+    "radius_ratio": 0.10243739890488159,
+    "radius_ratio_err": 9.888031902172122e-05,
     "n_transits": 27,
-    "n_points_in_transit": 1731,
-    "point_scatter_ppm": 581.6611910914248,
-    "transit_snr": 750.5510358659412,
+    "n_points_in_transit": 1734,
+    "point_scatter_ppm": 581.8636843757786,
+    "transit_snr": 750.9661795590237,
     "cadence_minutes": 2.0000324045395246,
-    "timing_scatter_minutes": 0.24232173011667346,
-    "planet_radius_jupiter": 1.3148016599889492
+    "timing_scatter_minutes": 0.2420257731350332,
+    "planet_radius_jupiter": 1.3148248225466952
   },
   "individual_transits": [
     {
       "epoch": -14,
-      "t_mid": 1354.457652225611,
-      "t_mid_err": 0.00016090981927530248,
-      "depth": 0.010327113081342534,
-      "depth_err": 8.747476750052915e-05,
+      "t_mid": 1354.457652364167,
+      "t_mid_err": 0.00016087043523712016,
+      "depth": 0.010326801795086915,
+      "depth_err": 8.746717562291609e-05,
       "n_points": 262
     },
     {
       "epoch": -13,
-      "t_mid": 1355.3991694354092,
-      "t_mid_err": 0.0001572502210463862,
-      "depth": 0.010323854508378822,
-      "depth_err": 8.684498117672133e-05,
+      "t_mid": 1355.3991696061498,
+      "t_mid_err": 0.00015721769790911236,
+      "depth": 0.010323521771542018,
+      "depth_err": 8.684043515183803e-05,
       "n_points": 258
     },
     {
       "epoch": -12,
-      "t_mid": 1356.3409889507675,
-      "t_mid_err": 0.00017722098675504016,
-      "depth": 0.010485876543861601,
-      "depth_err": 9.988468711136869e-05,
+      "t_mid": 1356.340989096805,
+      "t_mid_err": 0.0001772064625649324,
+      "depth": 0.010485513675111692,
+      "depth_err": 9.989172344366528e-05,
       "n_points": 250
     },
     {
       "epoch": -11,
-      "t_mid": 1357.2821686049335,
-      "t_mid_err": 0.00016990798324740972,
-      "depth": 0.010187475644086336,
-      "depth_err": 9.185105313958003e-05,
+      "t_mid": 1357.282168458376,
+      "t_mid_err": 0.00016986124693954376,
+      "depth": 0.010187169259199793,
+      "depth_err": 9.184023954857828e-05,
       "n_points": 260
     },
     {
       "epoch": -10,
-      "t_mid": 1358.2234177210432,
-      "t_mid_err": 0.00016821888991336826,
-      "depth": 0.010434889605551995,
-      "depth_err": 9.510766069526697e-05,
+      "t_mid": 1358.2234177219646,
+      "t_mid_err": 0.00016818638786496168,
+      "depth": 0.010434570313890284,
+      "depth_err": 9.510431169467047e-05,
       "n_points": 262
     },
     {
       "epoch": -9,
-      "t_mid": 1359.165158051652,
-      "t_mid_err": 0.00020062896866623441,
-      "depth": 0.010607208603933735,
-      "depth_err": 0.0001054494472585995,
-      "n_points": 248
+      "t_mid": 1359.165117508776,
+      "t_mid_err": 0.0001783339817542696,
+      "depth": 0.010614669438218297,
+      "depth_err": 0.00010371075915043385,
+      "n_points": 251
     },
     {
       "epoch": -8,
-      "t_mid": 1360.106661457302,
-      "t_mid_err": 0.0001668250564623027,
-      "depth": 0.010278608041794002,
-      "depth_err": 9.290435290127883e-05,
+      "t_mid": 1360.1066614832303,
+      "t_mid_err": 0.0001667979517611784,
+      "depth": 0.010278286962469635,
+      "depth_err": 9.290387821541387e-05,
       "n_points": 262
     },
     {
       "epoch": -7,
-      "t_mid": 1361.0482080519441,
-      "t_mid_err": 0.00016890643379466596,
-      "depth": 0.01041155282321439,
-      "depth_err": 9.476447490568616e-05,
+      "t_mid": 1361.048208168057,
+      "t_mid_err": 0.00016887291028656437,
+      "depth": 0.010411220388619729,
+      "depth_err": 9.476037527310225e-05,
       "n_points": 246
     },
     {
       "epoch": -6,
-      "t_mid": 1361.9894183780111,
-      "t_mid_err": 0.00016789506526577753,
-      "depth": 0.010271241309224442,
-      "depth_err": 9.345613029782241e-05,
+      "t_mid": 1361.9894183886959,
+      "t_mid_err": 0.00016788226900186297,
+      "depth": 0.010270835939672781,
+      "depth_err": 9.346233372140069e-05,
       "n_points": 261
     },
     {
       "epoch": -5,
-      "t_mid": 1362.930992301183,
-      "t_mid_err": 0.00017806672500395292,
-      "depth": 0.010454487069628841,
-      "depth_err": 0.00010037367731382452,
+      "t_mid": 1362.930992139459,
+      "t_mid_err": 0.00017803327644991946,
+      "depth": 0.0104541386452323,
+      "depth_err": 0.00010037013914501905,
       "n_points": 257
     },
     {
       "epoch": -4,
-      "t_mid": 1363.8726415038172,
-      "t_mid_err": 0.00017294151992112137,
-      "depth": 0.010410615550072656,
-      "depth_err": 9.400071907734809e-05,
+      "t_mid": 1363.8726417218636,
+      "t_mid_err": 0.00017289504884015155,
+      "depth": 0.010411959259211774,
+      "depth_err": 9.400540592222356e-05,
       "n_points": 253
     },
     {
       "epoch": -3,
-      "t_mid": 1364.8137726951288,
-      "t_mid_err": 0.00017214275384330082,
-      "depth": 0.010289662502555044,
-      "depth_err": 9.597082743085665e-05,
+      "t_mid": 1364.8137727070682,
+      "t_mid_err": 0.00017210847234994746,
+      "depth": 0.01028934902554136,
+      "depth_err": 9.59668912956583e-05,
       "n_points": 262
     },
     {
       "epoch": -2,
-      "t_mid": 1365.7553132461499,
-      "t_mid_err": 0.00016780170193896025,
-      "depth": 0.010419763302537579,
-      "depth_err": 9.483582373597752e-05,
+      "t_mid": 1365.7553132849011,
+      "t_mid_err": 0.00016776895469766535,
+      "depth": 0.01041944560511184,
+      "depth_err": 9.483231726869908e-05,
       "n_points": 260
     },
     {
       "epoch": -1,
-      "t_mid": 1366.6969010227758,
-      "t_mid_err": 0.00017736453844619215,
-      "depth": 0.010235682533497485,
-      "depth_err": 9.691009288361255e-05,
+      "t_mid": 1366.6969011432043,
+      "t_mid_err": 0.00017732685363395609,
+      "depth": 0.01023536542742741,
+      "depth_err": 9.690469738007611e-05,
       "n_points": 250
     },
     {
       "epoch": 2,
-      "t_mid": 1369.5209327189023,
-      "t_mid_err": 0.0001577596493469821,
-      "depth": 0.010389101238509406,
-      "depth_err": 8.880175655542384e-05,
+      "t_mid": 1369.5209327043701,
+      "t_mid_err": 0.00015772294207394623,
+      "depth": 0.010388790811939474,
+      "depth_err": 8.879518810342989e-05,
       "n_points": 262
     },
     {
       "epoch": 3,
-      "t_mid": 1370.4626201905294,
-      "t_mid_err": 0.00016175872804297833,
-      "depth": 0.010344345733993664,
-      "depth_err": 9.081561775381962e-05,
+      "t_mid": 1370.4626201744543,
+      "t_mid_err": 0.00016173059130126203,
+      "depth": 0.010344026351396028,
+      "depth_err": 9.081415476559237e-05,
       "n_points": 259
     },
     {
       "epoch": 4,
-      "t_mid": 1371.4042918284924,
-      "t_mid_err": 0.0001536674199195226,
-      "depth": 0.01046321536171121,
-      "depth_err": 8.711520181576479e-05,
+      "t_mid": 1371.4042918135522,
+      "t_mid_err": 0.00015364157679251773,
+      "depth": 0.010462890376590938,
+      "depth_err": 8.711427510569909e-05,
       "n_points": 262
     },
     {
       "epoch": 5,
-      "t_mid": 1372.3453516254954,
-      "t_mid_err": 0.0001686442155722404,
-      "depth": 0.010327423849735283,
-      "depth_err": 9.193365281248881e-05,
+      "t_mid": 1372.3453517910846,
+      "t_mid_err": 0.00016860842101447702,
+      "depth": 0.010327108478636993,
+      "depth_err": 9.192864191897276e-05,
       "n_points": 257
     },
     {
       "epoch": 6,
-      "t_mid": 1373.2873689564337,
-      "t_mid_err": 0.00015598825598345427,
-      "depth": 0.01042851271372594,
-      "depth_err": 9.169632433609686e-05,
+      "t_mid": 1373.2873689927212,
+      "t_mid_err": 0.00015596092631635578,
+      "depth": 0.010428164488875949,
+      "depth_err": 9.169426219323015e-05,
       "n_points": 243
     },
     {
       "epoch": 7,
-      "t_mid": 1374.2281352104624,
-      "t_mid_err": 0.0001597987184330976,
-      "depth": 0.010500572326335712,
-      "depth_err": 8.838435977925256e-05,
+      "t_mid": 1374.2281350925318,
+      "t_mid_err": 0.00015977922424724125,
+      "depth": 0.010500232774473282,
+      "depth_err": 8.83873493616554e-05,
       "n_points": 261
     },
     {
       "epoch": 8,
-      "t_mid": 1375.1698496463862,
-      "t_mid_err": 0.0001551783763221267,
-      "depth": 0.01036549658656166,
-      "depth_err": 8.477144643374645e-05,
+      "t_mid": 1375.169849520649,
+      "t_mid_err": 0.0001551548945844336,
+      "depth": 0.010365167604671502,
+      "depth_err": 8.477188095713029e-05,
       "n_points": 260
     },
     {
       "epoch": 9,
-      "t_mid": 1376.111230181808,
-      "t_mid_err": 0.00016458823220998861,
-      "depth": 0.010533179506240884,
-      "depth_err": 9.960949587144991e-05,
+      "t_mid": 1376.111230051686,
+      "t_mid_err": 0.00016455304615325646,
+      "depth": 0.01053278911455137,
+      "depth_err": 9.960259263708234e-05,
       "n_points": 246
     },
     {
       "epoch": 10,
-      "t_mid": 1377.052947918354,
-      "t_mid_err": 0.00015368935234487201,
-      "depth": 0.010460193714945155,
-      "depth_err": 8.790624583358027e-05,
+      "t_mid": 1377.0529479029399,
+      "t_mid_err": 0.0001536589272867891,
+      "depth": 0.010459867981895684,
+      "depth_err": 8.790263047767598e-05,
       "n_points": 258
     },
     {
       "epoch": 11,
-      "t_mid": 1377.9942555994082,
-      "t_mid_err": 0.00019219779513102023,
-      "depth": 0.010430787588398488,
-      "depth_err": 0.00010367751204084846,
+      "t_mid": 1377.994255708666,
+      "t_mid_err": 0.0001921617516024619,
+      "depth": 0.01043050253343689,
+      "depth_err": 0.00010367514937780278,
       "n_points": 246
     },
     {
       "epoch": 12,
-      "t_mid": 1378.935830869785,
-      "t_mid_err": 0.00015847751746040628,
-      "depth": 0.010474153459737217,
-      "depth_err": 8.742882108441883e-05,
+      "t_mid": 1378.9358310049488,
+      "t_mid_err": 0.0001584344628363268,
+      "depth": 0.010473842636687637,
+      "depth_err": 8.741892226542036e-05,
       "n_points": 261
     },
     {
       "epoch": 13,
-      "t_mid": 1379.8771739085637,
-      "t_mid_err": 0.00016371108670731424,
-      "depth": 0.01035108322097686,
-      "depth_err": 8.939278074356394e-05,
+      "t_mid": 1379.8771739964795,
+      "t_mid_err": 0.00016367737188566081,
+      "depth": 0.010350702325748608,
+      "depth_err": 8.938735543068253e-05,
       "n_points": 257
     },
     {
       "epoch": 14,
-      "t_mid": 1380.8187143574562,
-      "t_mid_err": 0.00017882702528637887,
-      "depth": 0.010619391971233105,
-      "depth_err": 0.00010041701300583268,
+      "t_mid": 1380.8187141873775,
+      "t_mid_err": 0.00017879153246391714,
+      "depth": 0.010619066124961432,
+      "depth_err": 0.00010041291871368405,
       "n_points": 254
     }
   ],
@@ -412,10 +412,10 @@
     "citation": "Cort\u00e9s-Zuleta et al. 2020"
   },
   "planet_radius": {
-    "solar_radii": 0.13511254890891183,
-    "jupiter_radii": 1.3148016599889492,
-    "earth_radii": 14.737586471822322,
-    "km": 93997.80027592996
+    "solar_radii": 0.1351149291555388,
+    "jupiter_radii": 1.3148248225466952,
+    "earth_radii": 14.737846100485777,
+    "km": 93999.45621350834
   },
   "comparison_with_published": {
     "source": "Cort\u00e9s-Zuleta et al. 2020 and Shporer et al. 2019, via NASA Exoplanet Archive, Planetary Systems (ps) and Composite Parameters (pscomppars) tables, via TAP (retrieved 2026-12-13)",
@@ -423,74 +423,74 @@
       {
         "quantity": "Orbital period",
         "unit": "days",
-        "measured": 0.9414589265267731,
+        "measured": 0.9414591025054634,
         "reference": 0.94145223,
-        "difference": 6.696526773097844e-06,
-        "percent": 0.000711297563456602
+        "difference": 6.872505463384471e-06,
+        "percent": 0.0007299898225727789
       },
       {
         "quantity": "Transit depth",
         "unit": "%",
-        "measured": 1.049305098382082,
+        "measured": 1.0493420694397837,
         "reference": 1.041,
-        "difference": 0.008305098382082043,
-        "percent": 0.7978000367033664
+        "difference": 0.008342069439783772,
+        "percent": 0.8013515311992097
       },
       {
         "quantity": "Transit duration",
         "unit": "hours",
-        "measured": 2.1788875517979616,
+        "measured": 2.1789415289463023,
         "reference": 2.21,
-        "difference": -0.0311124482020384,
-        "percent": -1.407803086065086
+        "difference": -0.031058471053697634,
+        "percent": -1.4053606811627888
       },
       {
         "quantity": "Radius ratio Rp/R*",
         "unit": "",
-        "measured": 0.10243559432063067,
+        "measured": 0.10243739890488159,
         "reference": 0.1018,
-        "difference": 0.0006355943206306641,
-        "percent": 0.6243559141755051
+        "difference": 0.0006373989048815837,
+        "percent": 0.6261285902569584
       },
       {
         "quantity": "Planet radius",
         "unit": "R_Jup",
-        "measured": 1.3148016599889492,
+        "measured": 1.3148248225466952,
         "reference": 1.24,
-        "difference": 0.07480165998894917,
-        "percent": 6.032391934592675
+        "difference": 0.0748248225466952,
+        "percent": 6.0342598827980005
       },
       {
         "quantity": "Orbital period (vs same-data solution)",
         "unit": "days",
-        "measured": 0.9414589265267731,
+        "measured": 0.9414591025054634,
         "reference": 0.9414526,
-        "difference": 6.326526773126062e-06,
-        "percent": 0.0006719963143259748
+        "difference": 6.502505463412689e-06,
+        "percent": 0.0006906885660959127
       },
       {
         "quantity": "Transit depth (vs same-data solution)",
         "unit": "%",
-        "measured": 1.049305098382082,
+        "measured": 1.0493420694397837,
         "reference": 0.9439,
-        "difference": 0.10540509838208201,
-        "percent": 11.166977262642444
+        "difference": 0.10544206943978374,
+        "percent": 11.170894103165987
       },
       {
         "quantity": "Radius ratio Rp/R* (vs same-data solution)",
         "unit": "",
-        "measured": 0.10243559432063067,
+        "measured": 0.10243739890488159,
         "reference": 0.09716,
-        "difference": 0.005275594320630669,
-        "percent": 5.429800659356392
+        "difference": 0.005277398904881589,
+        "percent": 5.431657991850133
       },
       {
         "quantity": "Planet radius (vs same-data solution)",
         "unit": "R_Jup",
-        "measured": 1.3148016599889492,
+        "measured": 1.3148248225466952,
         "reference": 1.191,
-        "difference": 0.1238016599889491,
-        "percent": 10.39476574214518
+        "difference": 0.12382482254669513,
+        "percent": 10.396710541284225
       }
     ]
   },
@@ -522,11 +522,11 @@
   ],
   "notes": "Hypothesis: If a planet crosses in front of WASP-18 as seen from TESS, the star's brightness should dip by the same small amount at perfectly regular intervals. | Would change my mind: Dips that do not repeat on a regular schedule, or that have different depths each time.",
   "uncertainties": {
-    "depth_statistical_fit": 1.84216425968315e-05,
-    "depth_statistical_per_transit": 2.0142155569636323e-05,
-    "depth_systematic_detrending": 3.552978472548207e-05,
-    "planet_radius_jupiter_err_statistical": 0.0012619275184856816,
-    "planet_radius_jupiter_err_stellar_radius": 0.06130424722465532,
+    "depth_statistical_fit": 1.8437160034095174e-05,
+    "depth_statistical_per_transit": 2.0258085366940017e-05,
+    "depth_systematic_detrending": 3.5574290400056665e-05,
+    "planet_radius_jupiter_err_statistical": 0.0012691682852257553,
+    "planet_radius_jupiter_err_stellar_radius": 0.06130532720744637,
     "stellar_radius_range_solar": [
       1.216,
       1.36
@@ -534,15 +534,15 @@
   },
   "odd_even_check": {
     "odd": {
-      "depth": 0.010827953478990238,
-      "err": 2.9912315064371745e-05,
+      "depth": 0.010828052413156875,
+      "err": 2.9910063332786643e-05,
       "n_points": 377
     },
     "even": {
-      "depth": 0.01086197993018978,
-      "err": 2.848723506999415e-05,
+      "depth": 0.010862077147152815,
+      "err": 2.8487553244725003e-05,
       "n_points": 411
     },
-    "difference_sigma": 0.8237451805107437
+    "difference_sigma": 0.823731748836605
   }
 }

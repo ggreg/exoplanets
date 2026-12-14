@@ -34,6 +34,9 @@ QUALITY_FLAGS: dict[int, str] = {
 
 #: ~0.9 s; far above timestamp rounding (<= 1e-6 d), far below the cadence.
 EDGE_TOLERANCE_DAYS = 1e-5
+#: a point is only tested as an outlier if its neighbours span this fraction of the
+#: half-window on each side (i.e. it is not next to a data gap)
+MIN_WINDOW_REACH = 0.9
 
 
 def describe_quality(value: int) -> list[str]:
@@ -107,11 +110,21 @@ def clip_outliers(
     (A first version of this function compared against a 12-hour median and silently
     clipped the bottom out of every transit: a classic way to destroy the signal.)
     """
+    time = np.asarray(time, float)
     resid = flux - running_median(time, flux, window_days)
     s = mad_sigma(resid)
     if not np.isfinite(s) or s == 0:
         return np.ones(len(flux), bool)
-    return np.abs(resid) < sigma * s
+    # Next to a data gap the neighbours all lie on one side. During a transit ingress
+    # that makes a perfectly good point look like an outlier, so a point is only
+    # judged when its neighbours reach at least MIN_WINDOW_REACH of the half-window
+    # on both sides.
+    half = window_days / 2.0 + EDGE_TOLERANCE_DAYS
+    first = np.searchsorted(time, time - half, side="left")
+    last = np.searchsorted(time, time + half, side="right") - 1
+    reach = MIN_WINDOW_REACH * window_days / 2.0 - EDGE_TOLERANCE_DAYS
+    two_sided = (time - time[first] >= reach) & (time[last] - time >= reach)
+    return (np.abs(resid) < sigma * s) | ~two_sided
 
 
 def detrend(
