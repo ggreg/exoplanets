@@ -24,10 +24,7 @@ export default function Home() {
             <p className="lede mt-7 max-w-xl animate-rise text-paper-dim">
               Somewhere in a month of brightness measurements of one distant star is the shadow of a planet nobody can see. Find it yourself — with the same data and the same methods astronomers use.
             </p>
-            <div className="mt-9 flex animate-rise flex-wrap items-center gap-3">
-              <StartButton />
-            </div>
-            <p className="mt-5 text-sm text-paper-mute">Seven chapters · about two hours · nothing to install · your work stays on this device</p>
+            <p className="mt-8 text-sm text-paper-mute">Seven chapters · about two hours · nothing to install · your work stays on this device</p>
           </div>
           <div className="panel overflow-hidden !rounded-2xl">
             <HeroTransit />
