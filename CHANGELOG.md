@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- "From a dip to a world" (`/first-principles/`): a map of the 71 concepts the investigation relies on, each traced back to its prerequisites, with deep links such as `#concept=kepler`. Linked from Explore.
+- Chapter 1 builds the "billion times fainter" claim from first principles; the homepage is one linear path; new Explore page.
 - Optional, cookieless page-view counting with GoatCounter, off unless `NEXT_PUBLIC_GOATCOUNTER_CODE` is set at build time; the privacy text states it when on.
 
 ## 1.0.0 (2026-12-13)
