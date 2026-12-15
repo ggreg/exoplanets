@@ -21,6 +21,7 @@ const EXPERIMENTS: [string, string, number][] = [
 const TOOLS: [string, string, string][] = [
   ["/mission-control/", "Mission Control", "The whole analysis on one screen, with guided and exploration modes."],
   ["/report/", "Research report", "Your results, ready to print or export. Also saves and restores your progress."],
+  ["/first-principles/", "From a dip to a world", "A map of every idea the investigation relies on, traced back to first principles."],
   ["/method/", "Data & method", "Where the data come from and exactly what is done to them."],
 ];
 
@@ -35,7 +36,7 @@ export default function Explore() {
       <ChapterGrid />
 
       <h2 className="mb-6 mt-16 font-display text-3xl text-paper">Tools</h2>
-      <ul className="grid gap-4 md:grid-cols-3">
+      <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {TOOLS.map(([href, title, text]) => (
           <li key={href}>
             <Link href={href} className="panel block h-full p-6 transition-colors hover:border-ink-500">

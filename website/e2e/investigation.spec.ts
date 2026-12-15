@@ -49,7 +49,7 @@ test("every chapter and page loads without errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(`${page.url()}: ${e.message}`));
   page.on("console", (m) => m.type() === "error" && errors.push(`${page.url()}: ${m.text()}`));
-  for (const p of ["/chapter/1/", "/chapter/2/", "/chapter/3/", "/chapter/4/", "/chapter/5/", "/chapter/6/", "/chapter/7/", "/mission-control/", "/report/", "/method/", "/explore/"]) {
+  for (const p of ["/chapter/1/", "/chapter/2/", "/chapter/3/", "/chapter/4/", "/chapter/5/", "/chapter/6/", "/chapter/7/", "/mission-control/", "/report/", "/method/", "/explore/", "/first-principles/"]) {
     await page.goto(p, { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await shot(page, `page-${p.replaceAll("/", "-").replace(/^-|-$/g, "")}`, true);
@@ -188,4 +188,21 @@ test("no analytics request is made unless a GoatCounter code is configured", asy
   await page.goto("/method/", { waitUntil: "networkidle" });
   await expect(page.getByText("There are no accounts, cookies, analytics or adverts.")).toBeVisible();
   expect(thirdParty).toEqual([]);
+});
+
+test("concept map: selecting, following a dependency and deep links", async ({ page }) => {
+  await page.goto("/first-principles/", { waitUntil: "networkidle" });
+  const detail = page.getByRole("article", { name: "Selected concept" });
+  await expect(detail.getByRole("heading", { name: "Find an exoplanet" })).toBeVisible();
+  await page.getByRole("button", { name: "Geometry" }).click();
+  await detail.getByRole("button", { name: "Transit depth and radius ratio" }).click();
+  await expect(detail.getByRole("heading", { name: "Transit depth and radius ratio" })).toBeVisible();
+  await expect(page).toHaveURL(/#concept=depth$/);
+  await page.getByRole("searchbox").fill("kepler");
+  await page.getByRole("button", { name: "Period, size, and mass Concept" }).click();
+  await expect(detail).toContainText("P² = 4π²a³");
+  await page.goto("/first-principles/#concept=photon-noise", { waitUntil: "networkidle" });
+  await expect(detail.getByRole("heading", { name: "Photon counting noise" })).toBeVisible();
+  await page.getByRole("slider", { name: /Planet \/ star radius/ }).fill("0.2");
+  await expect(page.getByText("4.00% dip")).toBeVisible();
 });
